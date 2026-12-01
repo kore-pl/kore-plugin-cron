@@ -25,6 +25,8 @@ func TestMain(m *testing.M) {
 	os.Setenv("KORE_STATE_DIR", dir)
 	fakeCrontab = fake
 	code := m.Run()
+	// 兜底 sweep：覆盖 panic / 提前退出等 t.Cleanup 跑不到的路径（不改退出码语义）。
+	sweepFailedFaultScopes()
 	_ = os.RemoveAll(dir)
 	os.Exit(code)
 }

@@ -78,7 +78,8 @@ func requireRealCgroupSupport(t *testing.T) realCgroupSupport {
 	}
 
 	// 预检：用户管理器可达，且 scope 上两个内存属性真的落进 cgroup。
-	probeUnit := fmt.Sprintf("kore-cron-cgroup-probe-%d-%d", os.Getpid(), time.Now().UnixNano())
+	probeUnit := newFaultScopeUnit("cgroup-probe")
+	registerFaultScopeCleanup(t, probeUnit)
 	probe := `cgroup_path=$(sed -n 's/^0:://p' /proc/self/cgroup); cat "/sys/fs/cgroup$cgroup_path/memory.max"`
 	out, err := exec.Command(support.systemdRun, "--user", "--quiet", "--collect", "--scope",
 		"--unit="+probeUnit, "-p", "MemoryMax="+realCgroupMemoryMax, "-p", "MemorySwapMax=0",
@@ -123,7 +124,8 @@ func TestRealCgroupOOMWrapperTaskRun(t *testing.T) {
 		t.Fatalf("cgroup 证据命令 %d 字节超过 wrapper 的 512 字节上限，需精简命令", len(command))
 	}
 
-	unit := fmt.Sprintf("kore-cron-cgroup-%d-%d", os.Getpid(), time.Now().UnixNano())
+	unit := newFaultScopeUnit("cgroup-oom")
+	registerFaultScopeCleanup(t, unit)
 	cmd := exec.Command(support.systemdRun, "--user", "--quiet", "--collect", "--scope",
 		"--unit="+unit, "-p", "MemoryMax="+realCgroupMemoryMax, "-p", "MemorySwapMax=0",
 		"-p", "OOMPolicy=continue", "--", binary, "__task-run", logPath, "real-cgroup-task", command)
