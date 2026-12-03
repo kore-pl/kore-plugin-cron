@@ -112,6 +112,8 @@ func cronVerb(method, id string) (string, bool) {
 	switch verb {
 	case "list", "add", "remove", "replace", "logs", "runlog", "run", "enable", "disable", "templates", "batch", "migrate":
 		return verb, true
+	case "import.parse":
+		return verb, true
 	default:
 		return "", false
 	}
@@ -120,6 +122,14 @@ func cronVerb(method, id string) (string, bool) {
 // handleCronVerb 执行 cron 方法，把 croncore 的业务错误映射为协议错误码。
 func handleCronVerb(ctx context.Context, verb string, params json.RawMessage, store *croncore.Store, response *pluginapi.Response) *pluginapi.Error {
 	switch verb {
+	case "import.parse":
+		// 计划任务迁移解析：只解析内核传来的源库字节，不读宿主文件、不写 crontab。
+		result, perr := importCronParseHandler(params)
+		if perr != nil {
+			return perr
+		}
+		response.Result = encode(result)
+		return nil
 	case "migrate":
 		// 升级后置动作（info.json.post_upgrade）：把存量 crontab 行从版本目录改写到
 		// 稳定路径。幂等：已是稳定路径时不写盘、不产生备份。
