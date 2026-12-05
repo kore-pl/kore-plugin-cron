@@ -2,8 +2,8 @@
 
 // 真实故障套件（task-162）的公共夹具：环境门控、skip 原文打印、真实方法调用与回收断言。
 //
-// 四类真实注入——真实子进程 SIGKILL、真实内核 ENOSPC（tmpfs 写满）、真实 cgroup OOM
-// （systemd 瞬时 scope MemoryMax=32M）、真实慢命令超时（生产 context 预算与
+// 四类真实注入——真实子进程 SIGKILL、真实内核 ENOSPC（tmpfs 写满）、真实 cgroup 内存软限
+// （委派子树 memory.high，节流不杀进程）、真实慢命令超时（生产 context 预算与
 // -overlay 覆盖的 taskRunTimeout=1s 生产常量）——全部由 KORE_REAL_FAULT=1 门控：
 // 未开启时 `go test ./tests/fault/...` 只跑进程内合成用例，真实用例打印 skip 原因
 // （含可复现命令）后跳过。skip 不是通过；真实注入由
