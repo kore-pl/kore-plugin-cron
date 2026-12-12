@@ -24,8 +24,7 @@
     "cron.batch",
     "cron.migrate",
     "cron.config.get",
-    "cron.config.set",
-    "cron.import.parse"
+    "cron.config.set"
   ],
   "method_capabilities": {
     "cron.list": "system:read",
@@ -40,7 +39,6 @@
     "cron.templates": "system:read",
     "cron.batch": "system:admin",
     "cron.migrate": "system:admin",
-    "cron.import.parse": "system:read",
     "cron.config.get": "system:read",
     "cron.config.set": "system:admin"
   },
