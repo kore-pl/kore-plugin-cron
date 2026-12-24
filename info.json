@@ -1,7 +1,7 @@
 {
   "id": "cron",
   "name": "计划任务插件",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "protocol": "kore.plugin.v1",
   "lifecycle": "lazy",
   "depth_level": "production",
@@ -45,7 +45,7 @@
   "triggers": [
     "schedule:daily@03:00"
   ],
-  "requires_kore": ">=0.1.0 <0.2.0",
+  "requires_kore": ">=0.1.0 <0.3.0",
   "resources": {
     "memory_mb": 6,
     "cpu_quota": "10%",
@@ -56,6 +56,6 @@
   "scenario_tags": [
     "ops"
   ],
-  "size_bytes": 1592411,
+  "size_bytes": 1592408,
   "post_upgrade": "cron.migrate"
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.9.2] - 2026-12-24
+
+- 抬 `requires_kore` 上界至 `<0.3.0`，兼容内核 0.2.0；按 RELEASE.md §1 因 `info.json` 改变 dist sha 做 patch bump
+
 ## 0.9.1 (2026-11-25)
 
 - docs(l10n): 新增 zh/en/es/fr/de/ru/pt 七语 locale 与 docs/DETAIL 文档，README 顶部加语言切换行（无日语、无 ja 文件）
